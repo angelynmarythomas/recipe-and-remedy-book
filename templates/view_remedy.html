@@ -36,7 +36,7 @@
   {% endfor %}
 </ol>
 
- {% if remedy %}
+ {% if session.get('admin') %}
   <button onclick="window.location.href='/edit_remedy/{{ remedy[0] }}'">
     ✏ Edit Remedy
   </button>
@@ -48,11 +48,11 @@
 </form>
 
 <div id="rating">
-  <span class="star" onclick="rate(1)">★</span>
-  <span class="star" onclick="rate(2)">★</span>
-  <span class="star" onclick="rate(3)">★</span>
-  <span class="star" onclick="rate(4)">★</span>
-  <span class="star" onclick="rate(5)">★</span>
+  <span class="star" onclick="rateAndSubmit(1)">★</span>
+  <span class="star" onclick="rateAndSubmit(2)">★</span>
+  <span class="star" onclick="rateAndSubmit(3)">★</span>
+  <span class="star" onclick="rateAndSubmit(4)">★</span>
+  <span class="star" onclick="rateAndSubmit(5)">★</span>
 </div>
 
 <script>
