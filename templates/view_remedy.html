@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ remedy[1] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .star {
+      font-size: 28px;
+      cursor: pointer;
+      color: lightgray;
+    }
+    .star.selected {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>{{ remedy[1] }}</h1>
+
+{% if remedy[4] %}
+<img src="{{ remedy[4] }}" style="width:350px;border-radius:10px;"><br><br>
+{% endif %}
+
+<h2>Ingredients</h2>
+<ul>
+  {% for item in remedy[2].split('\n') %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+
+<h2>Usage</h2>
+<ol>
+  {% for step in remedy[3].split('\n') %}
+  <li>{{ step }}</li>
+  {% endfor %}
+</ol>
+
+ {% if remedy %}
+  <button onclick="window.location.href='/edit_remedy/{{ remedy[0] }}'">
+    ✏ Edit Remedy
+  </button>
+  {% endif %}
+
+<h3>⭐ Rate This Remedy</h3>
+<form id="rateForm" action="{{ url_for('rate_remedy', id=remedy[0]) }}" method="POST">
+  <input type="hidden" id="ratingValue" name="rating">
+</form>
+
+<div id="rating">
+  <span class="star" onclick="rate(1)">★</span>
+  <span class="star" onclick="rate(2)">★</span>
+  <span class="star" onclick="rate(3)">★</span>
+  <span class="star" onclick="rate(4)">★</span>
+  <span class="star" onclick="rate(5)">★</span>
+</div>
+
+<script>
+function rateAndSubmit(n) {
+  document.getElementById("ratingValue").value = n;
+  rate(n);
+  document.getElementById("rateForm").submit();
+}
+</script>
+
+
+<br><br>
+
+<h2>💬 Comments</h2>
+
+{% for c in comments %}
+<div class="comment">{{ c[0] }}</div>
+{% endfor %}
+
+<br>
+
+<h3>Add a Comment</h3>
+
+<form action="{{ url_for('add_remedy_comment', remedy_id=remedy[0]) }}" method="POST">
+  <textarea name="comment" class="comment-box" placeholder="Write your comment..."></textarea>
+  <br><br>
+  <button type="submit">Post Comment</button>
+</form>
+
+</body>
+</html>

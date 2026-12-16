@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>➕ Add Remedy</title>
+</head>
+<body>
+  <h1>➕ Add a Home Remedy</h1>
+  <form method="POST">
+    <label>Home Remedy Title:</label><br>
+    <input type="text" name="title" required><br><br>
+
+    
+    <label>Image URL (optional):</label><br>
+    <input type="text" name="image"><br><br>
+
+    <label>Ingredients:</label><br>
+    <textarea name="ingredients" rows="4" cols="40" required></textarea><br><br>
+
+    <label>Usage/Instructions:</label><br>
+    <textarea name="usage" rows="5" cols="40" required></textarea><br><br>
+
+    <button type="submit">Save Home Remedy</button>
+  </form>
+  <a href="{{ url_for('home') }}">🏠 Back to Home</a>
+ 
+</body>
+</html>
+</body>
+</html>
+
+
+
+
+
+

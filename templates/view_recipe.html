@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ recipe[1] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .star {
+      font-size: 28px;
+      cursor: pointer;
+      color: lightgray;
+    }
+    .star.selected {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>{{ recipe[1] }}</h1>
+
+<img src="{{ recipe[4] }}" style="width:350px;border-radius:10px;"><br><br>
+
+<h2>Ingredients</h2>
+<ul>
+  {% for item in recipe[2].split('\n') %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+
+<h2>Step-by-step Instructions</h2>
+<ol>
+  {% for step in recipe[3].split('\n') %}
+  <li>{{ step }}</li>
+  {% endfor %}
+</ol>
+
+<button onclick="window.location.href='/edit_recipe/{{ recipe[0] }}'">
+  ✏ Edit Recipe
+</button>
+
+
+<!-- ⭐ RATING SECTION -->
+<h3>⭐ Rate This Recipe</h3>
+
+<form id="rateForm" action="{{ url_for('rate_recipe', id=recipe[0]) }}" method="POST">
+  <input type="hidden" id="ratingValue" name="rating">
+  
+  <div id="rating">
+    <span class="star" onclick="rate(1)">★</span>
+    <span class="star" onclick="rate(2)">★</span>
+    <span class="star" onclick="rate(3)">★</span>
+    <span class="star" onclick="rate(4)">★</span>
+    <span class="star" onclick="rate(5)">★</span>
+  </div>
+
+  <br>
+  <button type="submit">Submit Rating</button>
+</form>
+
+<script>
+// highlight stars based on rating click
+function rate(n) {
+  document.getElementById("ratingValue").value = n;
+
+  document.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('selected', i < n);
+  });
+}
+
+// highlight stored rating on page load
+window.onload = function() {
+  const saved = parseInt("{{ recipe[6] }}");
+ // database rating
+  if (saved > 0) {
+    rate(saved);
+  }
+};
+</script>
+
+
+<br><br>
+
+<h2>💬 Comments</h2>
+{% for c in comments %}
+<div class="comment">{{ c[0] }}</div>
+{% endfor %}
+
+<br>
+
+<h3>Add a Comment</h3>
+<form action="{{ url_for('add_comment', recipe_id=recipe[0]) }}" method="POST">
+  <textarea name="comment" class="comment-box" placeholder="Write your comment..."></textarea>
+  <br><br>
+  <button type="submit">Post Comment</button>
+</form>
+
+</body>
+</html>

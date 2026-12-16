@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ recipe[1] }}</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    img { width: 350px; border-radius: 10px; }
+    .stars input { display: none; }
+    .stars label {
+      font-size: 30px;
+      color: #ffd700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>{{ recipe[1] }}</h1>
+
+  {% if recipe[4] %}
+    <img src="{{ recipe[4] }}" alt="{{ recipe[1] }}">
+  {% endif %}
+
+  <h3>🥕 Ingredients</h3>
+  <p>
+    {% for line in recipe[2].split('\n') %}
+        • {{ line }} <br>
+    {% endfor %}
+  </p>
+
+  <h3>📘 Steps</h3>
+  <p>
+    {% for step in recipe[3].split('\n') %}
+        {{ step }} <br>
+    {% endfor %}
+  </p>
+
+  <h3>⭐ Rate This Recipe</h3>
+  <form method="POST">
+
+    <div class="stars">
+      {% for i in range(5,0,-1) %}
+        <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}">
+        <label for="star{{ i }}">★</label>
+      {% endfor %}
+    </div>
+
+    <textarea name="comment" rows="4" cols="50" placeholder="Write your comment..."></textarea><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <br>
+  <button onclick="window.location.href='/view_recipes'">⬅ Back</button>
+  <button onclick="window.location.href='/home'">Back to Home</button>
+</body>
+</html>

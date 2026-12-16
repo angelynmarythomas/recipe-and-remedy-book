@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit {{ recipe[1] }}</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, textarea { width: 100%; padding: 10px; margin-bottom: 15px; }
+    button { padding: 10px 20px; background: #d12c7a; color: white; border: none; border-radius: 5px; }
+    button:hover { background: #b01f65; }
+  </style>
+</head>
+<body>
+
+<h1>✏ Edit Recipe</h1>
+
+<form method="POST">
+
+  <label>Recipe Title:</label>
+  <input type="text" name="title" value="{{ recipe[1] }}" required>
+
+  <label>Image URL:</label>
+  <input type="text" name="image" value="{{ recipe[4] }}">
+
+  <label>Ingredients:</label>
+  <textarea name="ingredients" rows="6" required>{{ recipe[2] }}</textarea>
+
+  <label>Steps:</label>
+  <textarea name="steps" rows="6" required>{{ recipe[3] }}</textarea>
+
+  <label>Rating (1–5):</label>
+  <input type="number" name="rating" min="1" max="5" value="{{ recipe[5] }}">
+
+  <label>Comment:</label>
+  <textarea name="comment" rows="4">{{ recipe[6] }}</textarea>
+
+  <button type="submit">💾 Save Changes</button>
+</form>
+
+<br>
+<button onclick="window.location.href='/view_recipe/{{ recipe[0] }}'">⬅ Back</button>
+
+</body>
+</html>

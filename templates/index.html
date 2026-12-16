@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🍽 Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            background: #fafafa;
+            margin: 0;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            width: 300px;
+            margin: auto;
+            gap: 15px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 15px;
+            font-size: 20px;
+            border-radius: 10px;
+            background: #ff914d;
+            color: white;
+            display: block;
+        }
+
+        .btn:hover {
+            background: #ff7b22;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <h1>🍽 View and Add  Recipes & 🌿 Remedies</h1>
+
+    <div class="btn-container">
+        <a href="{{ url_for('view_recipes') }}" class="btn">📖 View Recipes</a>
+        <a href="{{ url_for('add_recipe') }}" class="btn">➕ Add Recipe</a>
+        <a href="{{ url_for('view_remedies') }}" class="btn">🌿 View Remedies</a>
+        <a href="{{ url_for('add_remedy') }}" class="btn">➕ Add Remedy</a>
+    </div>
+
+    <!-- New Section: Products Link -->
+<h2>🌿 Ayurvedic Raw Materials</h2>
+<p>
+  Products available via this link:  
+  <a href="https://www.aryavaidyasala.com/raw-materials/" 
+     target="_blank">
+     🔗 Click here to view products
+  </a>
+</p>
+
+<button style="
+        padding: 10px 20px;
+        background: #555;
+    color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+" onclick="window.location.href='/'">
+  ⬅ Back to Cover Page
+</button>
+
+</body>
+</html>
+
+
