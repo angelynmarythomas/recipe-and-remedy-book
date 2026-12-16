@@ -2,7 +2,7 @@
 
 A web-based application developed using Python and Flask that allows users to explore recipes and home remedies. The application provides separate admin and viewer access.
 
-**Developed by:** YOUR_NAME_1 and YOUR_NAME_2
+**Developed by:** Angelyn and Shreya
 
 ## How the Application Works
 
